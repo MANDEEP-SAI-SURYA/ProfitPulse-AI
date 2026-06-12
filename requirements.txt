@@ -2,7 +2,7 @@ groq
 langgraph
 langchain_groq
 langchain
-pymongo
+pymongo[srv]==4.7.3
 python-dotenv
 pandas
 flask
