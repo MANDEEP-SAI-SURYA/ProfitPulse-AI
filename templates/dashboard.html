@@ -1133,18 +1133,64 @@
 </div>
 
 <script>
+   let selectedFiles = [];
+
   function handleFiles(files) {
+    Array.from(files).forEach(file => {
+      const alreadyExists = selectedFiles.some(
+        existing => existing.name === file.name && existing.size === file.size
+      );
+
+      if (!alreadyExists) {
+        selectedFiles.push(file);
+      }
+    });
+
+    const dataTransfer = new DataTransfer();
+    selectedFiles.forEach(file => dataTransfer.items.add(file));
+
+    const input = document.getElementById('csv_files');
+    input.files = dataTransfer.files;
+
+    renderFileList();
+  }
+
+  function renderFileList() {
     const list = document.getElementById('file-list');
     list.innerHTML = '';
-    if (files.length === 0) { list.style.display = 'none'; return; }
+
+    if (selectedFiles.length === 0) {
+      list.style.display = 'none';
+      return;
+    }
+
     list.style.display = 'flex';
-    Array.from(files).forEach(f => {
+
+    selectedFiles.forEach((file, index) => {
       const pill = document.createElement('div');
       pill.className = 'file-pill';
-      pill.innerHTML = `<span class="file-pill-icon">◉</span> ${f.name} <span style="color:var(--muted2);margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;">${(f.size/1024).toFixed(1)} KB</span>`;
+      pill.innerHTML = `
+        <span class="file-pill-icon">◉</span>
+        ${file.name}
+        <button type="button" onclick="removeFile(${index})" style="margin-left:auto;">×</button>
+        <span style="color:var(--muted2);font-family:'Geist Mono',monospace;font-size:11px;">
+          ${(file.size / 1024).toFixed(1)} KB
+        </span>
+      `;
       list.appendChild(pill);
     });
   }
+
+  function removeFile(index) {
+    selectedFiles.splice(index, 1);
+
+    const dataTransfer = new DataTransfer();
+    selectedFiles.forEach(file => dataTransfer.items.add(file));
+
+    document.getElementById('csv_files').files = dataTransfer.files;
+    renderFileList();
+  }
+
 
   const dz = document.getElementById('dropzone');
   dz.addEventListener('dragover',  e => { e.preventDefault(); dz.classList.add('drag-over'); });

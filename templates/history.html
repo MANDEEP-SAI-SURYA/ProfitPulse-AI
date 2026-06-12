@@ -657,10 +657,14 @@
           </td>
 
           <td>
-            {% set pm = a.ba_output.metrics.profit_margin if a.ba_output and a.ba_output.metrics and a.ba_output.metrics.profit_margin is defined else None %}
-            {% if a.ba_output and a.ba_output.get('metrics') %}
-              <span class="metric-val accent">{{ "%.1f"|format(a.ba_output.metrics.profit_margin) }}%</span>
-            {% else %}<span class="metric-val muted">—</span>{% endif %}
+            
+            {% set metrics = a.ba_output.get('metrics', {}) if a.ba_output else {} %}
+            {% set pm = metrics.get('profit_margin') %}
+            {% if pm is not none %}
+              <span class="metric-val accent">{{ "%.1f"|format(pm) }}%</span>
+            {% else %}
+              <span class="metric-val muted">—</span>
+            {% endif %}
           </td>
 
           <td>

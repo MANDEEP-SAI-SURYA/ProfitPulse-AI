@@ -111,6 +111,16 @@ class SchemaUnificationPipeline:
         self.llm = ChatGroq(api_key=api_key, model=model, temperature=0)
 
     def unify(self, file_paths: List[str]) -> Dict[str, Any]:
+        
+        if len(file_paths) == 1:
+            df = pd.read_csv(file_paths[0])
+            return {
+                "status": "success",
+                "output_file": file_paths[0],
+                "rows": len(df),
+                "columns": list(df.columns),
+                "preview": df.head(5).to_dict(orient="records")
+        }
 
         # Step 1: Read all previews
         previews = {}
