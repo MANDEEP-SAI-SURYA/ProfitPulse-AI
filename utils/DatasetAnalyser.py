@@ -22,7 +22,7 @@ class BusinessAnalystAgent:
     def __init__(
         self,
         api_key: str,
-        model: str = "llama-3.3-70b-versatile",
+        model: str = "meta-llama/llama-prompt-guard-2-86m",
         verbose: bool = False,
         use_cache: bool = True
     ):
