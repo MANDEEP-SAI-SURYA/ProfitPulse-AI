@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 class ActionAgent:
-    def __init__(self, model: str = "meta-llama/llama-prompt-guard-2-86m"):
+    def __init__(self, model: str = "openai/gpt-oss-120b"):
         self.api_key = os.environ.get("GROQ_API_KEY")
         self.llm = ChatGroq(api_key=self.api_key, model=model, temperature=0)
 

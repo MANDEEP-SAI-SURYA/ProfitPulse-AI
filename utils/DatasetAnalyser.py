@@ -22,7 +22,7 @@ class BusinessAnalystAgent:
     def __init__(
         self,
         api_key: str,
-        model: str = "meta-llama/llama-prompt-guard-2-86m",
+        model: str = "openai/gpt-oss-120b",
         verbose: bool = False,
         use_cache: bool = True
     ):
